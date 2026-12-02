@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "author": {
+      "author_name": "",
+      "author_url": "",
+      "author_role": "Business Analyst, data and reporting"
+    },
+    "built_at_utc": "2026-12-02 08:30 UTC",
+    "data_through": "2026-12-01",
+    "source": "Open-Meteo historical archive (ERA5 reanalysis), daily rainfall, Hyderabad 17.385 N 78.487 E",
+    "enso_source": "NOAA Climate Prediction Center, Oceanic Nino Index (JJA)",
+    "enso_status": "As of NOAA's 12 November 2026 update, El Ni\u00f1o was still strengthening and was expected to begin weakening in early 2027."
+  },
+  "kpi": {
+    "monsoon_mm": 357.2,
+    "normal_mm_1990_2025": 600.46,
+    "pct_of_normal": 59.5,
+    "rank_driest_first": 2
+  },
+  "facts": {
+    "normal_mm": 600.46,
+    "years_in_record": 37,
+    "drier_years_than_2026": [
+      1997
+    ],
+    "wettest_year": 2024,
+    "wettest_mm": 1064.2,
+    "below_normal_years": 18,
+    "normal_years_count": 36,
+    "annual_mm_2026": 421.9,
+    "annual_rank_driest_first_2026": 1,
+    "intense_days_total": 75,
+    "intense_threshold_mm": 35,
+    "years_with_no_intense_days": [
+      1993,
+      1999,
+      2015,
+      2025,
+      2026
+    ],
+    "after_el_nino_avg_pct": 127,
+    "after_el_nino_near_or_above": 5,
+    "after_el_nino_n": 6
+  },
+  "annual": [
+    {
+      "year": 1990,
+      "annual_mm": 1067.9,
+      "monsoon_mm": 687.4,
+      "intense_rain_days": 4,
+      "jja_oni": 0.3,
+      "is_el_nino": 0,
+      "pct_of_normal": 114.5,
+      "rank_driest_first": 31
+    },
+    {
+      "year": 1991,
+      "annual_mm": 632.7,
+      "monsoon_mm": 526.6,
+      "intense_rain_days": 1,
+      "jja_oni": 0.8,
+      "is_el_nino": 1,
+      "pct_of_normal": 87.7,
+      "rank_driest_first": 16
+    },
+    {
+      "year": 1992,
+      "annual_mm": 523.4,
+      "monsoon_mm": 439.1,
+      "intense_rain_days": 2,
+      "jja_oni": 0.4,
+      "is_el_nino": 0,
+      "pct_of_normal": 73.1,
+      "rank_driest_first": 7
+    },
+    {
+      "year": 1993,
+      "annual_mm": 574.3,
+      "monsoon_mm": 407.4,
+      "intense_rain_days": 0,
+      "jja_oni": 0.3,
+      "is_el_nino": 0,
+      "pct_of_normal": 67.8,
+      "rank_driest_first": 5
+    },
+    {
+      "year": 1994,
+      "annual_mm": 753.6,
+      "monsoon_mm": 375.0,
+      "intense_rain_days": 5,
+      "jja_oni": 0.3,
+      "is_el_nino": 0,
+      "pct_of_normal": 62.5,
+      "rank_driest_first": 4
+    },
+    {
+      "year": 1995,
+      "annual_mm": 882.0,
+      "monsoon_mm": 513.7,
+      "intense_rain_days": 1,
+      "jja_oni": -0.3,
+      "is_el_nino": 0,
+      "pct_of_normal": 85.6,
+      "rank_driest_first": 13
+    },
+    {
+      "year": 1996,
+      "annual_mm": 784.9,
+      "monsoon_mm": 639.6,
+      "intense_rain_days": 1,
+      "jja_oni": -0.2,
+      "is_el_nino": 0,
+      "pct_of_normal": 106.5,
+      "rank_driest_first": 24
+    },
+    {
+      "year": 1997,
+      "annual_mm": 495.6,
+      "monsoon_mm": 327.2,
+      "intense_rain_days": 1,
+      "jja_oni": 1.5,
+      "is_el_nino": 1,
+      "pct_of_normal": 54.5,
+      "rank_driest_first": 1
+    },
+    {
+      "year": 1998,
+      "annual_mm": 841.3,
+      "monsoon_mm": 667.5,
+      "intense_rain_days": 2,
+      "jja_oni": -0.6,
+      "is_el_nino": 0,
+      "pct_of_normal": 111.2,
+      "rank_driest_first": 28
+    },
+    {
+      "year": 1999,
+      "annual_mm": 542.6,
+      "monsoon_mm": 419.8,
+      "intense_rain_days": 0,
+      "jja_oni": -0.9,
+      "is_el_nino": 0,
+      "pct_of_normal": 69.9,
+      "rank_driest_first": 6
+    },
+    {
+      "year": 2000,
+      "annual_mm": 784.5,
+      "monsoon_mm": 680.0,
+      "intense_rain_days": 2,
+      "jja_oni": -0.5,
+      "is_el_nino": 0,
+      "pct_of_normal": 113.2,
+      "rank_driest_first": 29
+    },
+    {
+      "year": 2001,
+      "annual_mm": 659.8,
+      "monsoon_mm": 515.2,
+      "intense_rain_days": 1,
+      "jja_oni": 0.0,
+      "is_el_nino": 0,
+      "pct_of_normal": 85.8,
+      "rank_driest_first": 14
+    },
+    {
+      "year": 2002,
+      "annual_mm": 561.8,
+      "monsoon_mm": 445.2,
+      "intense_rain_days": 1,
+      "jja_oni": 0.6,
+      "is_el_nino": 1,
+      "pct_of_normal": 74.1,
+      "rank_driest_first": 8
+    },
+    {
+      "year": 2003,
+      "annual_mm": 769.9,
+      "monsoon_mm": 595.9,
+      "intense_rain_days": 1,
+      "jja_oni": 0.1,
+      "is_el_nino": 0,
+      "pct_of_normal": 99.2,
+      "rank_driest_first": 19
+    },
+    {
+      "year": 2004,
+      "annual_mm": 667.1,
+      "monsoon_mm": 469.0,
+      "intense_rain_days": 2,
+      "jja_oni": 0.4,
+      "is_el_nino": 0,
+      "pct_of_normal": 78.1,
+      "rank_driest_first": 9
+    },
+    {
+      "year": 2005,
+      "annual_mm": 908.2,
+      "monsoon_mm": 680.9,
+      "intense_rain_days": 4,
+      "jja_oni": 0.0,
+      "is_el_nino": 0,
+      "pct_of_normal": 113.4,
+      "rank_driest_first": 30
+    },
+    {
+      "year": 2006,
+      "annual_mm": 753.0,
+      "monsoon_mm": 494.7,
+      "intense_rain_days": 4,
+      "jja_oni": 0.1,
+      "is_el_nino": 0,
+      "pct_of_normal": 82.4,
+      "rank_driest_first": 10
+    },
+    {
+      "year": 2007,
+      "annual_mm": 768.2,
+      "monsoon_mm": 663.3,
+      "intense_rain_days": 2,
+      "jja_oni": -0.5,
+      "is_el_nino": 0,
+      "pct_of_normal": 110.5,
+      "rank_driest_first": 27
+    },
+    {
+      "year": 2008,
+      "annual_mm": 814.6,
+      "monsoon_mm": 585.1,
+      "intense_rain_days": 3,
+      "jja_oni": -0.3,
+      "is_el_nino": 0,
+      "pct_of_normal": 97.4,
+      "rank_driest_first": 18
+    },
+    {
+      "year": 2009,
+      "annual_mm": 667.4,
+      "monsoon_mm": 513.1,
+      "intense_rain_days": 2,
+      "jja_oni": 0.5,
+      "is_el_nino": 1,
+      "pct_of_normal": 85.5,
+      "rank_driest_first": 12
+    },
+    {
+      "year": 2010,
+      "annual_mm": 1198.3,
+      "monsoon_mm": 952.1,
+      "intense_rain_days": 4,
+      "jja_oni": -1.0,
+      "is_el_nino": 0,
+      "pct_of_normal": 158.6,
+      "rank_driest_first": 36
+    },
+    {
+      "year": 2011,
+      "annual_mm": 588.5,
+      "monsoon_mm": 521.6,
+      "intense_rain_days": 1,
+      "jja_oni": -0.4,
+      "is_el_nino": 0,
+      "pct_of_normal": 86.9,
+      "rank_driest_first": 15
+    },
+    {
+      "year": 2012,
+      "annual_mm": 711.3,
+      "monsoon_mm": 538.9,
+      "intense_rain_days": 1,
+      "jja_oni": 0.3,
+      "is_el_nino": 0,
+      "pct_of_normal": 89.7,
+      "rank_driest_first": 17
+    },
+    {
+      "year": 2013,
+      "annual_mm": 910.8,
+      "monsoon_mm": 737.0,
+      "intense_rain_days": 3,
+      "jja_oni": -0.4,
+      "is_el_nino": 0,
+      "pct_of_normal": 122.7,
+      "rank_driest_first": 32
+    },
+    {
+      "year": 2014,
+      "annual_mm": 716.0,
+      "monsoon_mm": 497.0,
+      "intense_rain_days": 3,
+      "jja_oni": 0.1,
+      "is_el_nino": 0,
+      "pct_of_normal": 82.8,
+      "rank_driest_first": 11
+    },
+    {
+      "year": 2015,
+      "annual_mm": 495.1,
+      "monsoon_mm": 370.2,
+      "intense_rain_days": 0,
+      "jja_oni": 1.4,
+      "is_el_nino": 1,
+      "pct_of_normal": 61.7,
+      "rank_driest_first": 3
+    },
+    {
+      "year": 2016,
+      "annual_mm": 969.3,
+      "monsoon_mm": 870.8,
+      "intense_rain_days": 3,
+      "jja_oni": -0.2,
+      "is_el_nino": 0,
+      "pct_of_normal": 145.0,
+      "rank_driest_first": 35
+    },
+    {
+      "year": 2017,
+      "annual_mm": 754.3,
+      "monsoon_mm": 621.1,
+      "intense_rain_days": 1,
+      "jja_oni": 0.1,
+      "is_el_nino": 0,
+      "pct_of_normal": 103.4,
+      "rank_driest_first": 21
+    },
+    {
+      "year": 2018,
+      "annual_mm": 708.4,
+      "monsoon_mm": 621.3,
+      "intense_rain_days": 3,
+      "jja_oni": 0.2,
+      "is_el_nino": 0,
+      "pct_of_normal": 103.5,
+      "rank_driest_first": 22
+    },
+    {
+      "year": 2019,
+      "annual_mm": 853.1,
+      "monsoon_mm": 632.4,
+      "intense_rain_days": 1,
+      "jja_oni": 0.4,
+      "is_el_nino": 0,
+      "pct_of_normal": 105.3,
+      "rank_driest_first": 23
+    },
+    {
+      "year": 2020,
+      "annual_mm": 1126.8,
+      "monsoon_mm": 868.4,
+      "intense_rain_days": 5,
+      "jja_oni": -0.3,
+      "is_el_nino": 0,
+      "pct_of_normal": 144.6,
+      "rank_driest_first": 34
+    },
+    {
+      "year": 2021,
+      "annual_mm": 787.3,
+      "monsoon_mm": 640.1,
+      "intense_rain_days": 4,
+      "jja_oni": -0.3,
+      "is_el_nino": 0,
+      "pct_of_normal": 106.6,
+      "rank_driest_first": 25
+    },
+    {
+      "year": 2022,
+      "annual_mm": 921.6,
+      "monsoon_mm": 781.0,
+      "intense_rain_days": 3,
+      "jja_oni": -0.7,
+      "is_el_nino": 0,
+      "pct_of_normal": 130.1,
+      "rank_driest_first": 33
+    },
+    {
+      "year": 2023,
+      "annual_mm": 969.0,
+      "monsoon_mm": 643.0,
+      "intense_rain_days": 1,
+      "jja_oni": 1.0,
+      "is_el_nino": 1,
+      "pct_of_normal": 107.1,
+      "rank_driest_first": 26
+    },
+    {
+      "year": 2024,
+      "annual_mm": 1299.1,
+      "monsoon_mm": 1064.2,
+      "intense_rain_days": 3,
+      "jja_oni": 0.1,
+      "is_el_nino": 0,
+      "pct_of_normal": 177.2,
+      "rank_driest_first": 37
+    },
+    {
+      "year": 2025,
+      "annual_mm": 840.2,
+      "monsoon_mm": 611.9,
+      "intense_rain_days": 0,
+      "jja_oni": -0.1,
+      "is_el_nino": 0,
+      "pct_of_normal": 101.9,
+      "rank_driest_first": 20
+    },
+    {
+      "year": 2026,
+      "annual_mm": 421.9,
+      "monsoon_mm": 357.2,
+      "intense_rain_days": 0,
+      "jja_oni": 1.8,
+      "is_el_nino": 1,
+      "pct_of_normal": 59.5,
+      "rank_driest_first": 2
+    }
+  ],
+  "decade": [
+    {
+      "decade_label": "1990s",
+      "avg_annual_mm": 709.8,
+      "avg_monsoon_mm": 500.3,
+      "avg_intense_rain_days": 1.7,
+      "monsoon_pct_of_annual": 70.5,
+      "years_in_decade": 10
+    },
+    {
+      "decade_label": "2000s",
+      "avg_annual_mm": 735.5,
+      "avg_monsoon_mm": 564.2,
+      "avg_intense_rain_days": 2.2,
+      "monsoon_pct_of_annual": 76.7,
+      "years_in_decade": 10
+    },
+    {
+      "decade_label": "2010s",
+      "avg_annual_mm": 790.5,
+      "avg_monsoon_mm": 636.2,
+      "avg_intense_rain_days": 2.0,
+      "monsoon_pct_of_annual": 80.5,
+      "years_in_decade": 10
+    },
+    {
+      "decade_label": "2020s",
+      "avg_annual_mm": 909.4,
+      "avg_monsoon_mm": 709.4,
+      "avg_intense_rain_days": 2.29,
+      "monsoon_pct_of_annual": 78.0,
+      "years_in_decade": 7
+    }
+  ],
+  "enso_years": [
+    {
+      "year": 1991,
+      "jja_oni": 0.8,
+      "monsoon_mm": 526.6,
+      "pct_of_normal": 87.7
+    },
+    {
+      "year": 1997,
+      "jja_oni": 1.5,
+      "monsoon_mm": 327.2,
+      "pct_of_normal": 54.5
+    },
+    {
+      "year": 2002,
+      "jja_oni": 0.6,
+      "monsoon_mm": 445.2,
+      "pct_of_normal": 74.1
+    },
+    {
+      "year": 2009,
+      "jja_oni": 0.5,
+      "monsoon_mm": 513.1,
+      "pct_of_normal": 85.5
+    },
+    {
+      "year": 2015,
+      "jja_oni": 1.4,
+      "monsoon_mm": 370.2,
+      "pct_of_normal": 61.7
+    },
+    {
+      "year": 2023,
+      "jja_oni": 1.0,
+      "monsoon_mm": 643.0,
+      "pct_of_normal": 107.1
+    },
+    {
+      "year": 2026,
+      "jja_oni": 1.8,
+      "monsoon_mm": 357.2,
+      "pct_of_normal": 59.5
+    }
+  ],
+  "enso_summary": {
+    "other": {
+      "is_el_nino": 0,
+      "n_years": 30,
+      "avg_pct_of_normal": 104.0,
+      "years_below_normal": 13
+    },
+    "el_nino": {
+      "is_el_nino": 1,
+      "n_years": 7,
+      "avg_pct_of_normal": 76.0,
+      "years_below_normal": 6
+    }
+  },
+  "after_el_nino": [
+    {
+      "el_nino_year": 1991,
+      "next_year": 1992,
+      "next_monsoon_mm": 439.1,
+      "next_pct_of_normal": 73.1
+    },
+    {
+      "el_nino_year": 1997,
+      "next_year": 1998,
+      "next_monsoon_mm": 667.5,
+      "next_pct_of_normal": 111.2
+    },
+    {
+      "el_nino_year": 2002,
+      "next_year": 2003,
+      "next_monsoon_mm": 595.9,
+      "next_pct_of_normal": 99.2
+    },
+    {
+      "el_nino_year": 2009,
+      "next_year": 2010,
+      "next_monsoon_mm": 952.1,
+      "next_pct_of_normal": 158.6
+    },
+    {
+      "el_nino_year": 2015,
+      "next_year": 2016,
+      "next_monsoon_mm": 870.8,
+      "next_pct_of_normal": 145.0
+    },
+    {
+      "el_nino_year": 2023,
+      "next_year": 2024,
+      "next_monsoon_mm": 1064.2,
+      "next_pct_of_normal": 177.2
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyderabad's 2026 monsoon, in one glass</title>
+<meta name="description" content="Hyderabad's 2026 monsoon was the 2nd driest in 37 years. See how your birth year compares, and what El Niño has to do with it.">
+<meta property="og:title" content="Hyderabad's 2026 monsoon, in one glass">
+<meta property="og:description" content="The 2026 monsoon filled just 59.5% of the glass. Find out how your birth year compares.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#1B2A41; --slate:#5B6B7F; --cloud:#EEF2F6; --card:#fff; --line:#E3E8EF;
+  --blue:#257DE0; --orange:#F47230; --pale:#9DB7D5;
+  --night1:#14304D; --night2:#2A5476;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cloud);color:var(--ink);font:17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+p{margin:0 0 1em}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+/* ---------- Hero: a monsoon night ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(170deg,var(--night1),var(--night2));padding:56px 0 72px}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:repeat;animation:rain 1.4s linear infinite}
+.hero::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200'%3E%3Cg stroke='white' stroke-opacity='.30' stroke-width='1'%3E%3Cpath d='M10 10 l-6 26 M52 70 l-6 26 M95 30 l-6 26 M30 120 l-6 26 M75 150 l-6 26 M108 100 l-6 26'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 200px}
+.hero::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='260'%3E%3Cg stroke='white' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M20 20 l-5 22 M80 90 l-5 22 M140 40 l-5 22 M50 160 l-5 22 M120 190 l-5 22'/%3E%3C/g%3E%3C/svg%3E");background-size:170px 260px;animation-duration:2.1s}
+@keyframes rain{from{background-position:0 0}to{background-position:-12px 200px}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#B9CBDD;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,6vw,54px)}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.lede{font-size:19px;color:#DCE7F2;margin-top:18px}
+.lede strong{color:#fff}
+.scroll{display:inline-block;margin-top:14px;color:#B9CBDD;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(185,203,221,.5)}
+.glass{width:100%;max-width:300px;margin:0 auto;display:block;overflow:visible}
+.glass .water{transform:translateY(200px);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.glass .gap{opacity:0;transition:opacity 1.2s ease 1.6s}
+.glass.filled .water{transform:none}
+.glass.filled .gap{opacity:1}
+.wave{animation:wave 3.2s linear infinite}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+
+/* ---------- Sections ---------- */
+section{padding:56px 0 8px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px}
+.sub{color:var(--slate);max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+
+/* find your year */
+.picker{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin:22px 0 6px}
+.picker label{font-weight:600}
+.yearbig{font-family:var(--serif);font-size:56px;line-height:1;min-width:2.3em}
+input[type=range]{flex:1 1 240px;accent-color:var(--blue);height:32px;cursor:pointer}
+.readout{min-height:5.4em}
+.readout p{font-size:19px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:3px 12px;border-radius:999px;border:1px solid var(--line);background:#F7F9FB;color:var(--ink)}
+.chip.warn{border-color:#F9C3A8;background:#FEF1EA}
+#bars{position:relative;margin-top:14px}
+#bars svg{display:block;width:100%;height:auto;overflow:visible}
+.bar{fill:var(--blue);transition:fill .15s}
+.bar.y2026{fill:var(--orange)}
+.bar.sel{fill:var(--ink)}
+.bar.sel.y2026{fill:var(--orange)}
+.col{cursor:pointer}
+.col:hover .bar{fill:#1A5FB0}
+.col:hover .bar.y2026{fill:#D95B1C}
+.grid{stroke:var(--line);stroke-width:1}
+.axis{fill:var(--slate);font-size:12px}
+.normal-line{stroke:var(--slate);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none}
+#bars text,#bars .pinline{pointer-events:none}
+.pin{fill:var(--ink);font-size:13px;font-weight:700}
+.pinline{stroke:var(--ink);stroke-width:1}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-100%);transition:opacity .1s}
+.tip.on{opacity:1}
+.note{font-size:14px;color:var(--slate);margin-top:10px}
+
+/* whiplash tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tile .num{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1.05}
+.tile .num.o{color:var(--orange)}
+.tile .num small{font-size:20px;font-weight:600}
+.tile p{margin:8px 0 0;color:var(--slate);font-size:15px;line-height:1.45}
+.swing{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap}
+.swing .arrow{color:var(--slate);font-size:28px}
+
+/* El Nino rows */
+.rows{margin-top:18px}
+.row{display:grid;grid-template-columns:52px 1fr 64px;align-items:center;gap:10px;padding:5px 0}
+.row .y{font-weight:600}
+.track{position:relative;height:22px;background:#F2F5F8;border-radius:6px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--blue)}
+.fill.y2026{background:var(--orange)}
+.ref{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--slate)}
+.row .v{font-variant-numeric:tabular-nums;text-align:right}
+.reflabel{display:grid;grid-template-columns:52px 1fr 64px;gap:10px;font-size:13px;color:var(--slate);margin-top:2px}
+.reflabel div{position:relative;height:18px}
+.reflabel span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.vs .tile .num{font-size:40px}
+
+/* meaning + footer */
+.points{padding-left:1.1em;margin:14px 0 0}
+.points li{margin-bottom:10px}
+details{margin-top:16px}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--slate);font-weight:600;position:sticky;top:0;background:#fff}
+.tablewrap{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:0 10px}
+footer{padding:44px 0 64px;color:var(--slate);font-size:14px}
+footer p{margin-bottom:.7em}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .hero{padding:36px 0 52px}
+  .hero .wrap{grid-template-columns:1fr;gap:20px}
+  .glass{max-width:230px}
+  .tiles,.vs{grid-template-columns:1fr}
+  .yearbig{font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero::before,.hero::after,.wave{animation:none}
+  .glass .water,.glass .gap{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Hyderabad &middot; monsoon 2026</div>
+      <h1 id="h1">The 2026 monsoon filled just <em id="h1pct"></em> of the glass.</h1>
+      <p class="lede" id="lede"></p>
+      <a class="scroll" href="#find">Find out how your birth year compares &darr;</a>
+    </div>
+    <svg class="glass" id="glass" viewBox="0 0 250 262" role="img" aria-label="A glass filled to the 2026 level, with the empty part showing how far below a normal monsoon it was">
+      <defs>
+        <clipPath id="inside"><path d="M34 36 H166 L148 214 Q146 226 134 226 H66 Q54 226 52 214 Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#inside)">
+        <rect id="gaprect" class="gap" x="20" y="36" width="160" height="190" fill="#F47230" fill-opacity=".30"/>
+        <g class="water" id="water">
+          <g id="wavewrap"><path class="wave" id="wavepath" fill="#4DA3FF"/></g>
+          <rect id="waterrect" x="0" width="250" fill="#4DA3FF"/>
+        </g>
+      </g>
+      <path d="M34 36 H166 L148 214 Q146 226 134 226 H66 Q54 226 52 214 Z" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="26" x2="176" y1="36" y2="36" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="182" y="40" fill="#DCE7F2" font-size="13">normal</text>
+      <text id="gaplabel" class="gap" x="100" text-anchor="middle" fill="#FFC9AE" font-size="13" font-weight="600"></text>
+      <text id="waterlabel" x="100" text-anchor="middle" fill="#fff" font-size="30" font-weight="700" font-family="Iowan Old Style, Georgia, serif"></text>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section id="find">
+    <div class="wrap">
+      <div class="kicker">37 monsoons</div>
+      <h2>Drag to your birth year.</h2>
+      <p class="sub">Each bar is one monsoon (June to September) in Hyderabad. The dashed line is a normal year, the 1990&ndash;2025 average. See how the rain looked the year you were born.</p>
+      <div class="card" style="margin-top:22px">
+        <div class="picker">
+          <div>
+            <label for="yr">Year</label>
+            <div class="yearbig" id="yearbig" aria-hidden="true">2026</div>
+          </div>
+          <input id="yr" type="range" min="1990" max="2026" step="1" value="2026" aria-label="Choose a year between 1990 and 2026">
+        </div>
+        <div class="readout" aria-live="polite">
+          <p id="readtext"></p>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div id="bars" role="img" aria-label="Bar chart of monsoon rainfall in millimetres for each year from 1990 to 2026"></div>
+        <p class="note" id="barsnote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">The pattern</div>
+      <h2 id="whiptitle">It isn't a slow decline. It's whiplash.</h2>
+      <p class="sub" id="whipsub"></p>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">A suspect</div>
+      <h2>When the Pacific warms, the monsoon here usually runs short.</h2>
+      <p class="sub">El Ni&ntilde;o is an unusual warming of the Pacific Ocean near the equator, and it comes back every few years. Here is every monsoon since 1990 that happened during one.</p>
+      <div class="card" style="margin-top:22px">
+        <div id="enso"></div>
+        <p class="note" id="ensonote"></p>
+      </div>
+      <div class="vs" id="vs"></div>
+      <p class="note" id="rebound" style="margin-top:14px"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">So what</div>
+      <h2>Plan for the swing, not the average.</h2>
+      <ul class="points" id="points"></ul>
+      <details>
+        <summary>What this page can't tell you</summary>
+        <ul class="points">
+          <li>It measures rain falling over the city, not water in the reservoirs that supply it.</li>
+          <li>The rainfall figures come from a weather model (a grid about 25 km wide), not from rain gauges, so a single heavy downpour may be understated.</li>
+          <li>The El Ni&ntilde;o link rests on seven events. It is a pattern worth taking seriously, not proof of cause.</li>
+          <li>We did not look at groundwater, tankers, or how the city manages its water.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>See all the numbers</summary>
+        <div class="tablewrap"><table id="table"></table></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>How we know.</strong> <span id="srcline"></span></p>
+    <p id="builtline"></p>
+    <p id="byline"></p>
+    <p>A normal monsoon is the average of June&ndash;September rainfall for 1990&ndash;2025. An El Ni&ntilde;o monsoon is one where NOAA's June&ndash;August ocean index was 0.5 or higher.</p>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p>This page needs JavaScript to draw its charts.</p></div></noscript>
+
+<script id="data" type="application/json">{"meta": {"author": {"author_name": "", "author_url": "", "author_role": "Business Analyst, data and reporting"}, "built_at_utc": "2026-12-02 08:30 UTC", "data_through": "2026-12-01", "source": "Open-Meteo historical archive (ERA5 reanalysis), daily rainfall, Hyderabad 17.385 N 78.487 E", "enso_source": "NOAA Climate Prediction Center, Oceanic Nino Index (JJA)", "enso_status": "As of NOAA's 12 November 2026 update, El Niño was still strengthening and was expected to begin weakening in early 2027."}, "kpi": {"monsoon_mm": 357.2, "normal_mm_1990_2025": 600.46, "pct_of_normal": 59.5, "rank_driest_first": 2}, "facts": {"normal_mm": 600.46, "years_in_record": 37, "drier_years_than_2026": [1997], "wettest_year": 2024, "wettest_mm": 1064.2, "below_normal_years": 18, "normal_years_count": 36, "annual_mm_2026": 421.9, "annual_rank_driest_first_2026": 1, "intense_days_total": 75, "intense_threshold_mm": 35, "years_with_no_intense_days": [1993, 1999, 2015, 2025, 2026], "after_el_nino_avg_pct": 127, "after_el_nino_near_or_above": 5, "after_el_nino_n": 6}, "annual": [{"year": 1990, "annual_mm": 1067.9, "monsoon_mm": 687.4, "intense_rain_days": 4, "jja_oni": 0.3, "is_el_nino": 0, "pct_of_normal": 114.5, "rank_driest_first": 31}, {"year": 1991, "annual_mm": 632.7, "monsoon_mm": 526.6, "intense_rain_days": 1, "jja_oni": 0.8, "is_el_nino": 1, "pct_of_normal": 87.7, "rank_driest_first": 16}, {"year": 1992, "annual_mm": 523.4, "monsoon_mm": 439.1, "intense_rain_days": 2, "jja_oni": 0.4, "is_el_nino": 0, "pct_of_normal": 73.1, "rank_driest_first": 7}, {"year": 1993, "annual_mm": 574.3, "monsoon_mm": 407.4, "intense_rain_days": 0, "jja_oni": 0.3, "is_el_nino": 0, "pct_of_normal": 67.8, "rank_driest_first": 5}, {"year": 1994, "annual_mm": 753.6, "monsoon_mm": 375.0, "intense_rain_days": 5, "jja_oni": 0.3, "is_el_nino": 0, "pct_of_normal": 62.5, "rank_driest_first": 4}, {"year": 1995, "annual_mm": 882.0, "monsoon_mm": 513.7, "intense_rain_days": 1, "jja_oni": -0.3, "is_el_nino": 0, "pct_of_normal": 85.6, "rank_driest_first": 13}, {"year": 1996, "annual_mm": 784.9, "monsoon_mm": 639.6, "intense_rain_days": 1, "jja_oni": -0.2, "is_el_nino": 0, "pct_of_normal": 106.5, "rank_driest_first": 24}, {"year": 1997, "annual_mm": 495.6, "monsoon_mm": 327.2, "intense_rain_days": 1, "jja_oni": 1.5, "is_el_nino": 1, "pct_of_normal": 54.5, "rank_driest_first": 1}, {"year": 1998, "annual_mm": 841.3, "monsoon_mm": 667.5, "intense_rain_days": 2, "jja_oni": -0.6, "is_el_nino": 0, "pct_of_normal": 111.2, "rank_driest_first": 28}, {"year": 1999, "annual_mm": 542.6, "monsoon_mm": 419.8, "intense_rain_days": 0, "jja_oni": -0.9, "is_el_nino": 0, "pct_of_normal": 69.9, "rank_driest_first": 6}, {"year": 2000, "annual_mm": 784.5, "monsoon_mm": 680.0, "intense_rain_days": 2, "jja_oni": -0.5, "is_el_nino": 0, "pct_of_normal": 113.2, "rank_driest_first": 29}, {"year": 2001, "annual_mm": 659.8, "monsoon_mm": 515.2, "intense_rain_days": 1, "jja_oni": 0.0, "is_el_nino": 0, "pct_of_normal": 85.8, "rank_driest_first": 14}, {"year": 2002, "annual_mm": 561.8, "monsoon_mm": 445.2, "intense_rain_days": 1, "jja_oni": 0.6, "is_el_nino": 1, "pct_of_normal": 74.1, "rank_driest_first": 8}, {"year": 2003, "annual_mm": 769.9, "monsoon_mm": 595.9, "intense_rain_days": 1, "jja_oni": 0.1, "is_el_nino": 0, "pct_of_normal": 99.2, "rank_driest_first": 19}, {"year": 2004, "annual_mm": 667.1, "monsoon_mm": 469.0, "intense_rain_days": 2, "jja_oni": 0.4, "is_el_nino": 0, "pct_of_normal": 78.1, "rank_driest_first": 9}, {"year": 2005, "annual_mm": 908.2, "monsoon_mm": 680.9, "intense_rain_days": 4, "jja_oni": 0.0, "is_el_nino": 0, "pct_of_normal": 113.4, "rank_driest_first": 30}, {"year": 2006, "annual_mm": 753.0, "monsoon_mm": 494.7, "intense_rain_days": 4, "jja_oni": 0.1, "is_el_nino": 0, "pct_of_normal": 82.4, "rank_driest_first": 10}, {"year": 2007, "annual_mm": 768.2, "monsoon_mm": 663.3, "intense_rain_days": 2, "jja_oni": -0.5, "is_el_nino": 0, "pct_of_normal": 110.5, "rank_driest_first": 27}, {"year": 2008, "annual_mm": 814.6, "monsoon_mm": 585.1, "intense_rain_days": 3, "jja_oni": -0.3, "is_el_nino": 0, "pct_of_normal": 97.4, "rank_driest_first": 18}, {"year": 2009, "annual_mm": 667.4, "monsoon_mm": 513.1, "intense_rain_days": 2, "jja_oni": 0.5, "is_el_nino": 1, "pct_of_normal": 85.5, "rank_driest_first": 12}, {"year": 2010, "annual_mm": 1198.3, "monsoon_mm": 952.1, "intense_rain_days": 4, "jja_oni": -1.0, "is_el_nino": 0, "pct_of_normal": 158.6, "rank_driest_first": 36}, {"year": 2011, "annual_mm": 588.5, "monsoon_mm": 521.6, "intense_rain_days": 1, "jja_oni": -0.4, "is_el_nino": 0, "pct_of_normal": 86.9, "rank_driest_first": 15}, {"year": 2012, "annual_mm": 711.3, "monsoon_mm": 538.9, "intense_rain_days": 1, "jja_oni": 0.3, "is_el_nino": 0, "pct_of_normal": 89.7, "rank_driest_first": 17}, {"year": 2013, "annual_mm": 910.8, "monsoon_mm": 737.0, "intense_rain_days": 3, "jja_oni": -0.4, "is_el_nino": 0, "pct_of_normal": 122.7, "rank_driest_first": 32}, {"year": 2014, "annual_mm": 716.0, "monsoon_mm": 497.0, "intense_rain_days": 3, "jja_oni": 0.1, "is_el_nino": 0, "pct_of_normal": 82.8, "rank_driest_first": 11}, {"year": 2015, "annual_mm": 495.1, "monsoon_mm": 370.2, "intense_rain_days": 0, "jja_oni": 1.4, "is_el_nino": 1, "pct_of_normal": 61.7, "rank_driest_first": 3}, {"year": 2016, "annual_mm": 969.3, "monsoon_mm": 870.8, "intense_rain_days": 3, "jja_oni": -0.2, "is_el_nino": 0, "pct_of_normal": 145.0, "rank_driest_first": 35}, {"year": 2017, "annual_mm": 754.3, "monsoon_mm": 621.1, "intense_rain_days": 1, "jja_oni": 0.1, "is_el_nino": 0, "pct_of_normal": 103.4, "rank_driest_first": 21}, {"year": 2018, "annual_mm": 708.4, "monsoon_mm": 621.3, "intense_rain_days": 3, "jja_oni": 0.2, "is_el_nino": 0, "pct_of_normal": 103.5, "rank_driest_first": 22}, {"year": 2019, "annual_mm": 853.1, "monsoon_mm": 632.4, "intense_rain_days": 1, "jja_oni": 0.4, "is_el_nino": 0, "pct_of_normal": 105.3, "rank_driest_first": 23}, {"year": 2020, "annual_mm": 1126.8, "monsoon_mm": 868.4, "intense_rain_days": 5, "jja_oni": -0.3, "is_el_nino": 0, "pct_of_normal": 144.6, "rank_driest_first": 34}, {"year": 2021, "annual_mm": 787.3, "monsoon_mm": 640.1, "intense_rain_days": 4, "jja_oni": -0.3, "is_el_nino": 0, "pct_of_normal": 106.6, "rank_driest_first": 25}, {"year": 2022, "annual_mm": 921.6, "monsoon_mm": 781.0, "intense_rain_days": 3, "jja_oni": -0.7, "is_el_nino": 0, "pct_of_normal": 130.1, "rank_driest_first": 33}, {"year": 2023, "annual_mm": 969.0, "monsoon_mm": 643.0, "intense_rain_days": 1, "jja_oni": 1.0, "is_el_nino": 1, "pct_of_normal": 107.1, "rank_driest_first": 26}, {"year": 2024, "annual_mm": 1299.1, "monsoon_mm": 1064.2, "intense_rain_days": 3, "jja_oni": 0.1, "is_el_nino": 0, "pct_of_normal": 177.2, "rank_driest_first": 37}, {"year": 2025, "annual_mm": 840.2, "monsoon_mm": 611.9, "intense_rain_days": 0, "jja_oni": -0.1, "is_el_nino": 0, "pct_of_normal": 101.9, "rank_driest_first": 20}, {"year": 2026, "annual_mm": 421.9, "monsoon_mm": 357.2, "intense_rain_days": 0, "jja_oni": 1.8, "is_el_nino": 1, "pct_of_normal": 59.5, "rank_driest_first": 2}], "decade": [{"decade_label": "1990s", "avg_annual_mm": 709.8, "avg_monsoon_mm": 500.3, "avg_intense_rain_days": 1.7, "monsoon_pct_of_annual": 70.5, "years_in_decade": 10}, {"decade_label": "2000s", "avg_annual_mm": 735.5, "avg_monsoon_mm": 564.2, "avg_intense_rain_days": 2.2, "monsoon_pct_of_annual": 76.7, "years_in_decade": 10}, {"decade_label": "2010s", "avg_annual_mm": 790.5, "avg_monsoon_mm": 636.2, "avg_intense_rain_days": 2.0, "monsoon_pct_of_annual": 80.5, "years_in_decade": 10}, {"decade_label": "2020s", "avg_annual_mm": 909.4, "avg_monsoon_mm": 709.4, "avg_intense_rain_days": 2.29, "monsoon_pct_of_annual": 78.0, "years_in_decade": 7}], "enso_years": [{"year": 1991, "jja_oni": 0.8, "monsoon_mm": 526.6, "pct_of_normal": 87.7}, {"year": 1997, "jja_oni": 1.5, "monsoon_mm": 327.2, "pct_of_normal": 54.5}, {"year": 2002, "jja_oni": 0.6, "monsoon_mm": 445.2, "pct_of_normal": 74.1}, {"year": 2009, "jja_oni": 0.5, "monsoon_mm": 513.1, "pct_of_normal": 85.5}, {"year": 2015, "jja_oni": 1.4, "monsoon_mm": 370.2, "pct_of_normal": 61.7}, {"year": 2023, "jja_oni": 1.0, "monsoon_mm": 643.0, "pct_of_normal": 107.1}, {"year": 2026, "jja_oni": 1.8, "monsoon_mm": 357.2, "pct_of_normal": 59.5}], "enso_summary": {"other": {"is_el_nino": 0, "n_years": 30, "avg_pct_of_normal": 104.0, "years_below_normal": 13}, "el_nino": {"is_el_nino": 1, "n_years": 7, "avg_pct_of_normal": 76.0, "years_below_normal": 6}}, "after_el_nino": [{"el_nino_year": 1991, "next_year": 1992, "next_monsoon_mm": 439.1, "next_pct_of_normal": 73.1}, {"el_nino_year": 1997, "next_year": 1998, "next_monsoon_mm": 667.5, "next_pct_of_normal": 111.2}, {"el_nino_year": 2002, "next_year": 2003, "next_monsoon_mm": 595.9, "next_pct_of_normal": 99.2}, {"el_nino_year": 2009, "next_year": 2010, "next_monsoon_mm": 952.1, "next_pct_of_normal": 158.6}, {"el_nino_year": 2015, "next_year": 2016, "next_monsoon_mm": 870.8, "next_pct_of_normal": 145.0}, {"el_nino_year": 2023, "next_year": 2024, "next_monsoon_mm": 1064.2, "next_pct_of_normal": 177.2}]}</script>
+<script>
+(function(){
+"use strict";
+var D = JSON.parse(document.getElementById("data").textContent);
+var K = D.kpi, F = D.facts, A = D.annual;
+var N = A.length;
+var $ = function(s){ return document.querySelector(s); };
+var nf = new Intl.NumberFormat("en-IN", {maximumFractionDigits:0});
+var nf1 = new Intl.NumberFormat("en-IN", {maximumFractionDigits:1});
+function ord(n){ var s=["th","st","nd","rd"], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
+function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function fmtDate(iso){
+  var m = ["January","February","March","April","May","June","July","August","September","October","November","December"], p = iso.split("-");
+  return parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0];
+}
+function byYear(y){ for(var i=0;i<A.length;i++){ if(A[i].year===y) return A[i]; } }
+function mk(tag, attrs, parent){
+  var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (var k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+var y2026 = byYear(2026);
+var driest = F.drier_years_than_2026;
+var drierText = driest.length === 0 ? "No year was drier." :
+  (driest.length === 1 ? "Only " + driest[0] + " was drier." : "Only " + driest.length + " years were drier.");
+
+/* ---------- Hero ---------- */
+var pct = K.pct_of_normal;
+$("#h1pct").textContent = nf1.format(pct) + "%";
+$("#lede").innerHTML = "<strong>" + nf.format(K.monsoon_mm) + " mm</strong> of rain fell between June and September, against <strong>" +
+  nf.format(K.normal_mm_1990_2025) + " mm</strong> in a normal year. That makes it the <strong>" + ord(K.rank_driest_first) +
+  " driest of " + N + " monsoons</strong> since 1990. " + drierText;
+
+(function glass(){
+  var top = 36, bottom = 226, h = bottom - top;
+  var yw = bottom - h * pct / 100;                       // water surface
+  // A gentle wave across the water surface. One period is 60 px wide, so sliding it 60 px loops seamlessly.
+  var wp = $("#wavepath"), d = "M-60 " + yw + " ";
+  for (var i = 0; i < 14; i++) d += (i % 2 ? "q 15 6 30 0 " : "q 15 -6 30 0 ");
+  d += "V 300 H -60 Z";
+  wp.setAttribute("d", d);
+  var wr = $("#waterrect"); wr.setAttribute("y", yw); wr.setAttribute("height", 300 - yw);
+  var gap = $("#gaprect"); gap.setAttribute("height", Math.max(0, yw - top));
+  var wl = $("#waterlabel"); wl.setAttribute("y", (yw + bottom) / 2 + 8); wl.textContent = nf1.format(pct) + "%";
+  var gl = $("#gaplabel"); gl.setAttribute("y", (top + yw) / 2 + 4); gl.textContent = "missing " + nf1.format(100 - pct) + "%";
+  var g = $("#glass");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) g.classList.add("filled"); else setTimeout(function(){ g.classList.add("filled"); }, 250);
+})();
+
+/* ---------- Find your year ---------- */
+var sel = 2026;
+var yr = $("#yr"), tip = null;
+
+function category(p){
+  if (p < 60) return "far below normal";
+  if (p < 85) return "well below normal";
+  if (p < 95) return "a little below normal";
+  if (p <= 105) return "about normal";
+  if (p <= 125) return "above normal";
+  return "far above normal";
+}
+function readout(){
+  var r = byYear(sel);
+  $("#yearbig").textContent = sel;
+  $("#readtext").innerHTML = "In <strong>" + sel + "</strong>, Hyderabad's monsoon brought <strong>" + nf.format(r.monsoon_mm) +
+    " mm</strong> of rain: <strong>" + nf1.format(r.pct_of_normal) + "%</strong> of normal (" + category(r.pct_of_normal) + ").";
+  var wetRank = N + 1 - r.rank_driest_first, dry = r.rank_driest_first <= wetRank;
+  var chips = ["<span class='chip" + (dry && r.rank_driest_first <= 3 ? " warn" : "") + "'>" +
+    (dry ? ord(r.rank_driest_first) + " driest" : ord(wetRank) + " wettest") + " of " + N + "</span>"];
+  if (r.is_el_nino) chips.push("<span class='chip warn'>An El Ni&ntilde;o year</span>");
+  if (r.year === 2026) chips.push("<span class='chip'>Data runs to " + fmtDate(D.meta.data_through) + "</span>");
+  $("#chips").innerHTML = chips.join("");
+}
+
+var plot = {};
+function renderBars(){
+  var wrap = $("#bars");
+  wrap.innerHTML = "";
+  var W = Math.max(300, wrap.clientWidth), H = W < 520 ? 300 : 360;
+  var ml = 40, mr = 58, mt = 34, mb = 28;
+  var pw = W - ml - mr, ph = H - mt - mb, pitch = pw / N, bw = Math.max(4, pitch * 0.62), maxv = 1200;
+  var yv = function(v){ return mt + ph * (1 - v / maxv); };
+  var svg = mk("svg", {viewBox: "0 0 " + W + " " + H, width: W, height: H, "aria-hidden": "true"}, wrap);
+  [0, 400, 800, 1200].forEach(function(v){
+    mk("line", {x1: ml, x2: W - mr, y1: yv(v), y2: yv(v), "class": "grid"}, svg);
+    var t = mk("text", {x: ml - 8, y: yv(v) + 4, "text-anchor": "end", "class": "axis"}, svg); t.textContent = nf.format(v);
+  });
+  var unit = mk("text", {x: 0, y: 12, "class": "axis"}, svg); unit.textContent = "mm of rain, Jun–Sep";
+  A.forEach(function(r, i){
+    var x = ml + i * pitch + (pitch - bw) / 2, yt = yv(r.monsoon_mm), yb = yv(0), rad = Math.min(3, bw / 2);
+    var g = mk("g", {"class": "col", "data-year": r.year}, svg);
+    mk("rect", {x: ml + i * pitch, y: mt, width: pitch, height: ph, fill: "transparent"}, g);
+    var cls = "bar" + (r.year === 2026 ? " y2026" : "") + (r.year === sel ? " sel" : "");
+    mk("path", {"class": cls, d: "M" + x + " " + yb + " L" + x + " " + (yt + rad) + " Q" + x + " " + yt + " " + (x + rad) + " " + yt +
+      " L" + (x + bw - rad) + " " + yt + " Q" + (x + bw) + " " + yt + " " + (x + bw) + " " + (yt + rad) + " L" + (x + bw) + " " + yb + " Z"}, g);
+    g.addEventListener("click", function(){ setYear(r.year); });
+    g.addEventListener("pointerenter", function(){ showTip(r, ml + i * pitch + pitch / 2, yt); });
+    g.addEventListener("pointerleave", hideTip);
+    if (r.year % 10 === 0 || r.year === 2026) {
+      var lt = mk("text", {x: ml + i * pitch + pitch / 2, y: H - 8, "text-anchor": "middle", "class": "axis"}, svg); lt.textContent = r.year;
+    }
+  });
+  var ny = yv(K.normal_mm_1990_2025);
+  mk("line", {x1: ml, x2: W - mr + 6, y1: ny, y2: ny, "class": "normal-line"}, svg);
+  var n1 = mk("text", {x: W - mr + 10, y: ny - 2, "class": "axis"}, svg); n1.textContent = "Normal";
+  var n2 = mk("text", {x: W - mr + 10, y: ny + 13, "class": "axis"}, svg); n2.textContent = nf.format(K.normal_mm_1990_2025) + " mm";
+  // pin for the selected year
+  var si = sel - A[0].year, r0 = byYear(sel), cx = ml + si * pitch + pitch / 2, ty = yv(r0.monsoon_mm);
+  var label = sel + " · " + nf.format(r0.monsoon_mm) + " mm";
+  var anchor = cx < ml + 60 ? "start" : (cx > W - mr - 40 ? "end" : "middle");
+  var tx = anchor === "start" ? cx - 6 : (anchor === "end" ? cx + 6 : cx);
+  mk("line", {x1: cx, x2: cx, y1: 22, y2: ty - 3, "class": "pinline"}, svg);
+  var pin = mk("text", {x: tx, y: 16, "text-anchor": anchor, "class": "pin"}, svg); pin.textContent = label;
+  plot = {W: W, ml: ml, pitch: pitch};
+  tip = document.createElement("div"); tip.className = "tip"; wrap.appendChild(tip);
+}
+function showTip(r, x, y){
+  if (!tip) return;
+  tip.innerHTML = "<strong>" + r.year + "</strong> &middot; " + nf.format(r.monsoon_mm) + " mm &middot; " + nf1.format(r.pct_of_normal) + "% of normal";
+  tip.style.left = Math.min(Math.max(x, 70), plot.W - 70) + "px";
+  tip.style.top = (y - 8) + "px";
+  tip.classList.add("on");
+}
+function hideTip(){ if (tip) tip.classList.remove("on"); }
+function setYear(y){ sel = y; yr.value = y; readout(); renderBars(); }
+yr.addEventListener("input", function(){ setYear(parseInt(yr.value, 10)); });
+var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(renderBars, 120); });
+$("#barsnote").textContent = "Click or tap a bar, or use the slider. Orange marks 2026.";
+
+/* ---------- Whiplash ---------- */
+var wet = byYear(F.wettest_year);
+var dec = D.decade, first = dec[0], last = dec[dec.length - 1];
+$("#whipsub").textContent = "Half of all monsoons fall short, and the wet and dry years can sit side by side. A planning rule built on the average misses both ends.";
+$("#tiles").innerHTML =
+  "<div class='tile'><div class='num'>" + F.below_normal_years + " <small>of " + F.normal_years_count + "</small></div><p>monsoons between 1990 and 2025 fell below normal. A dry year is not rare.</p></div>" +
+  "<div class='tile'><div class='swing'><div class='num'>" + nf.format(wet.monsoon_mm) + "</div><div class='arrow'>&rarr;</div><div class='num o'>" + nf.format(y2026.monsoon_mm) + "</div></div>" +
+  "<p>mm of monsoon rain in " + F.wettest_year + " (the wettest since 1990) and in 2026, just " + (2026 - F.wettest_year) + " years later.</p></div>" +
+  "<div class='tile'><div class='num o'>" + nf.format(F.annual_mm_2026) + " <small>mm</small></div><p>" +
+  (F.annual_rank_driest_first_2026 === 1 ? "is 2026's total for the whole year so far, the lowest of all " + N + " years." : "is 2026's total for the whole year so far.") +
+  " Data runs to " + fmtDate(D.meta.data_through) + ".</p></div>";
+
+/* ---------- El Nino ---------- */
+(function enso(){
+  var ys = D.enso_years, maxp = 120, html = "";
+  ys.forEach(function(e){
+    var w = Math.min(100, e.pct_of_normal / maxp * 100);
+    html += "<div class='row'><div class='y'>" + e.year + "</div><div class='track'><div class='fill" + (e.year === 2026 ? " y2026" : "") +
+      "' style='width:" + w + "%'></div><div class='ref' style='left:" + (100 / maxp * 100) + "%'></div></div><div class='v'>" + nf1.format(e.pct_of_normal) + "%</div></div>";
+  });
+  html += "<div class='reflabel'><div></div><div><span style='left:" + (100 / maxp * 100) + "%'>normal = 100%</span></div><div></div></div>";
+  $("#enso").innerHTML = "<p style='margin:0 0 6px;font-weight:600'>Monsoon rain as a share of normal, in El Niño years</p>" + html;
+  var strongest = ys.reduce(function(a, b){ return b.jja_oni > a.jja_oni ? b : a; });
+  $("#ensonote").textContent = ys.length + " El Niño monsoons since 1990. The ocean warming was strongest in " + strongest.year +
+    " (NOAA June–August index " + nf1.format(strongest.jja_oni) + ").";
+  var s = D.enso_summary;
+  $("#vs").innerHTML =
+    "<div class='tile'><div class='num o'>" + nf.format(s.el_nino.avg_pct_of_normal) + "%</div><p><strong>El Niño years.</strong> Average rain as a share of normal. " + s.el_nino.years_below_normal + " of " + s.el_nino.n_years + " fell short.</p></div>" +
+    "<div class='tile'><div class='num'>" + nf.format(s.other.avg_pct_of_normal) + "%</div><p><strong>All other years.</strong> " + s.other.years_below_normal + " of " + s.other.n_years + " fell short.</p></div>";
+  $("#rebound").textContent = "After an El Niño monsoon, the next year's monsoon was near or above normal in " + F.after_el_nino_near_or_above + " of " + F.after_el_nino_n +
+    " cases (average " + F.after_el_nino_avg_pct + "% of normal). That is not a promise for 2027. " + (D.meta.enso_status || "");
+})();
+
+/* ---------- So what ---------- */
+$("#points").innerHTML =
+  "<li><strong>Summer 2027 starts from a deficit.</strong> Between " + nf.format(Math.min.apply(null, D.decade.map(function(d){return d.monsoon_pct_of_annual;}))) +
+    "% and " + nf.format(Math.max.apply(null, D.decade.map(function(d){return d.monsoon_pct_of_annual;}))) +
+    "% of a year's rain falls in these four months, depending on the decade, so a weak monsoon can't be made up later.</li>" +
+  "<li><strong>Don't count on a rebound.</strong> After past El Niños the next monsoon was usually fine, but nobody can forecast the 2027 monsoon yet.</li>" +
+  "<li><strong>Plan for the swing.</strong> The average hides years like 2026, and years like " + F.wettest_year + ". Storing water in wet years and keeping a dry-year plan ready is what the record supports.</li>";
+
+/* ---------- Footer + table ---------- */
+$("#srcline").textContent = D.meta.source + ". El Niño index: " + D.meta.enso_source + ".";
+$("#builtline").textContent = "Rainfall data runs to " + fmtDate(D.meta.data_through) + ". Page built " + D.meta.built_at_utc + " by an automated pipeline: API pull, cleaning and checks, database, SQL views, this page.";
+(function(){
+  var a = D.meta.author || {}, el = $("#byline");
+  if (!a.author_name) { el.style.display = "none"; return; }
+  var ok = /^https?:\/\//i.test(a.author_url || "");
+  el.innerHTML = "Made by " + (ok ? "<a href='" + esc(a.author_url) + "' target='_blank' rel='noopener'>" + esc(a.author_name) + "</a>" : "<strong>" + esc(a.author_name) + "</strong>") +
+    (a.author_role ? " &middot; " + esc(a.author_role) : "") + ". A hobby analysis, not an official weather report.";
+})();
+var tb = "<thead><tr><th>Year</th><th>Monsoon mm</th><th>% of normal</th><th>Whole year mm</th><th>El Niño index</th></tr></thead><tbody>";
+A.slice().reverse().forEach(function(r){
+  tb += "<tr><td>" + r.year + "</td><td>" + nf1.format(r.monsoon_mm) + "</td><td>" + nf1.format(r.pct_of_normal) + "</td><td>" + nf1.format(r.annual_mm) + "</td><td>" + nf1.format(r.jja_oni) + "</td></tr>";
+});
+$("#table").innerHTML = tb + "</tbody>";
+
+readout();
+renderBars();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "HYD Rain",
+  "dataColors": ["#257DE0", "#F47230", "#9DB7D5", "#5B6B7F", "#B7C2CF", "#1B2A41", "#F9B48F", "#2E9E83"],
+  "background": "#FFFFFF",
+  "foreground": "#1B2A41",
+  "tableAccent": "#257DE0",
+  "good": "#2E9E83",
+  "neutral": "#F2B134",
+  "bad": "#D64550",
+  "textClasses": {
+    "callout": {"fontSize": 32, "fontFace": "Segoe UI Semibold", "color": "#1B2A41"},
+    "title": {"fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#1B2A41"},
+    "header": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#1B2A41"},
+    "label": {"fontSize": 10, "fontFace": "Segoe UI", "color": "#5B6B7F"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [{"show": true, "color": {"solid": {"color": "#E3E8EF"}}, "radius": 8}],
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}]
+      }
+    }
+  }
+}
