@@ -1,0 +1,93 @@
+2026-12-01 08:17:43,519 INFO pipeline: STEP 1/5 extract (sample)
+2026-12-01 08:17:43,704 INFO extract: extracted 745 air-quality rows and 744 weather rows; raw saved to /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/data/raw/sample
+2026-12-01 08:17:43,707 INFO pipeline: STEP 2/5 transform
+2026-12-01 08:17:43,767 INFO pipeline: STEP 3/5 validate
+2026-12-01 08:17:43,772 INFO pipeline: STEP 4/5 load
+2026-12-01 08:17:43,818 ERROR pipeline: PIPELINE FAILED: disk I/O error
+Traceback (most recent call last):
+  File "/sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/run_pipeline.py", line 45, in main
+    loaded, total = load.upsert(df, db)
+  File "/sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/load.py", line 36, in upsert
+    con.executescript(SCHEMA)
+sqlite3.OperationalError: disk I/O error
+2026-12-01 08:17:55,016 INFO pipeline: STEP 1/5 extract (sample)
+2026-12-01 08:17:55,110 INFO extract: extracted 745 air-quality rows and 744 weather rows; raw saved to /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/data/raw/sample
+2026-12-01 08:17:55,113 INFO pipeline: STEP 2/5 transform
+2026-12-01 08:17:55,156 INFO pipeline: STEP 3/5 validate
+2026-12-01 08:17:55,160 INFO pipeline: STEP 4/5 load
+2026-12-01 08:17:55,201 INFO pipeline: upserted 734 rows; table now holds 734
+2026-12-01 08:17:55,203 INFO pipeline: STEP 5/5 report
+2026-12-01 08:17:56,042 INFO pipeline: DONE in 1.0s -> /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/output/sample/dashboard.html
+2026-12-01 08:17:56,044 INFO pipeline: latest PM2.5=32.7 | 24h avg=35.4 | worst hour=08:00
+2026-12-01 08:18:15,447 INFO pipeline: STEP 1/5 extract (sample)
+2026-12-01 08:18:15,533 INFO extract: extracted 745 air-quality rows and 744 weather rows; raw saved to /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/data/raw/sample
+2026-12-01 08:18:15,536 INFO pipeline: STEP 2/5 transform
+2026-12-01 08:18:15,593 INFO pipeline: STEP 3/5 validate
+2026-12-01 08:18:15,597 INFO pipeline: STEP 4/5 load
+2026-12-01 08:18:15,621 INFO pipeline: upserted 734 rows; table now holds 734
+2026-12-01 08:18:15,623 INFO pipeline: STEP 5/5 report
+2026-12-01 08:18:16,413 INFO pipeline: DONE in 1.0s -> /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/output/sample/dashboard.html
+2026-12-01 08:18:16,416 INFO pipeline: latest PM2.5=32.7 | 24h avg=35.4 | worst hour=08:00
+2026-12-01 08:18:46,937 INFO pipeline: STEP 1/5 extract (sample)
+2026-12-01 08:18:47,037 INFO extract: extracted 745 air-quality rows and 744 weather rows; raw saved to /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/data/raw/sample
+2026-12-01 08:18:47,040 INFO pipeline: STEP 2/5 transform
+2026-12-01 08:18:47,095 INFO pipeline: STEP 3/5 validate
+2026-12-01 08:18:47,100 INFO pipeline: STEP 4/5 load
+2026-12-01 08:18:47,128 INFO pipeline: upserted 734 rows; table now holds 734
+2026-12-01 08:18:47,130 INFO pipeline: STEP 5/5 report
+2026-12-01 08:18:47,914 INFO pipeline: DONE in 1.0s -> /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/output/sample/dashboard.html
+2026-12-01 08:18:47,917 INFO pipeline: latest PM2.5=32.7 | 24h avg=35.4 | worst hour=08:00
+2026-12-01 08:18:50,602 INFO pipeline: STEP 1/5 extract (sample)
+2026-12-01 08:18:50,679 INFO extract: extracted 745 air-quality rows and 744 weather rows; raw saved to /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/data/raw/sample
+2026-12-01 08:18:50,682 INFO pipeline: STEP 2/5 transform
+2026-12-01 08:18:50,733 INFO pipeline: STEP 3/5 validate
+2026-12-01 08:18:50,738 INFO pipeline: STEP 4/5 load
+2026-12-01 08:18:50,763 INFO pipeline: upserted 734 rows; table now holds 734
+2026-12-01 08:18:50,765 INFO pipeline: STEP 5/5 report
+2026-12-01 08:18:51,536 INFO pipeline: DONE in 0.9s -> /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/output/sample/dashboard.html
+2026-12-01 08:18:51,540 INFO pipeline: latest PM2.5=32.7 | 24h avg=35.4 | worst hour=08:00
+2026-12-01 09:24:42,305 INFO pipeline: STEP 1/5 extract (sample)
+2026-12-01 09:24:42,370 INFO extract: extracted 745 air-quality rows and 744 weather rows; raw saved to /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/data/raw/sample
+2026-12-01 09:24:42,374 INFO pipeline: STEP 2/5 transform
+2026-12-01 09:24:42,414 INFO pipeline: STEP 3/5 validate
+2026-12-01 09:24:42,418 INFO pipeline: STEP 4/5 load
+2026-12-01 09:24:42,448 INFO pipeline: upserted 735 rows; table now holds 735
+2026-12-01 09:24:42,449 INFO pipeline: STEP 5/5 report
+2026-12-01 09:24:42,947 ERROR pipeline: PIPELINE FAILED: [Errno 22] Invalid argument: '/sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/output/sample/chart_hourly.png'
+Traceback (most recent call last):
+  File "/sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/run_pipeline.py", line 49, in main
+    path, k = report.build(db, args.source, q, checks)
+  File "/sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/report.py", line 228, in build
+    (out_dir / f"chart_{key}.png").write_bytes(png)
+  File "/usr/lib/python3.10/pathlib.py", line 1143, in write_bytes
+    with self.open(mode='wb') as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+OSError: [Errno 22] Invalid argument: '/sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/output/sample/chart_hourly.png'
+2026-12-01 09:25:09,019 INFO pipeline: STEP 1/5 extract (sample)
+2026-12-01 09:25:09,102 INFO extract: extracted 745 air-quality rows and 744 weather rows; raw saved to /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/data/raw/sample
+2026-12-01 09:25:09,105 INFO pipeline: STEP 2/5 transform
+2026-12-01 09:25:09,162 INFO pipeline: STEP 3/5 validate
+2026-12-01 09:25:09,167 INFO pipeline: STEP 4/5 load
+2026-12-01 09:25:09,184 INFO pipeline: upserted 735 rows; table now holds 735
+2026-12-01 09:25:09,186 INFO pipeline: STEP 5/5 report
+2026-12-01 09:25:09,986 INFO pipeline: DONE in 1.0s -> /sessions/rcw-01hgevw6hqcmxkkudq3prbvp/mnt/Analytics-Pipelines/01_basic_air_quality/output/sample/dashboard.html
+2026-12-01 09:25:09,989 INFO pipeline: latest PM2.5=26.0 | 24h avg=35.5 | worst hour=08:00
+2026-12-01 14:59:56,662 INFO pipeline: STEP 1/5 extract (live)
+2026-12-01 15:00:00,752 INFO extract: extracted 744 air-quality rows and 744 weather rows; raw saved to D:\Servicenow\BA and Data Analytics\Analytics-Pipelines\01_basic_air_quality\data\raw\live
+2026-12-01 15:00:00,752 INFO pipeline: STEP 2/5 transform
+2026-12-01 15:00:04,355 INFO pipeline: STEP 3/5 validate
+2026-12-01 15:00:04,360 INFO pipeline: STEP 4/5 load
+2026-12-01 15:00:04,397 INFO pipeline: upserted 736 rows; table now holds 736
+2026-12-01 15:00:04,398 INFO pipeline: STEP 5/5 report
+2026-12-01 15:00:05,072 INFO pipeline: DONE in 8.4s -> D:\Servicenow\BA and Data Analytics\Analytics-Pipelines\01_basic_air_quality\output\live\dashboard.html
+2026-12-01 15:00:05,072 INFO pipeline: latest PM2.5=25.3 | 24h avg=50.4 | worst hour=07:00
+2026-12-01 15:03:08,922 INFO pipeline: STEP 1/5 extract (live)
+2026-12-01 15:03:12,995 INFO extract: extracted 2184 air-quality rows and 2184 weather rows; raw saved to D:\Servicenow\BA and Data Analytics\Analytics-Pipelines\01_basic_air_quality\data\raw\live
+2026-12-01 15:03:12,995 INFO pipeline: STEP 2/5 transform
+2026-12-01 15:03:13,195 INFO pipeline: STEP 3/5 validate
+2026-12-01 15:03:13,200 INFO pipeline: STEP 4/5 load
+2026-12-01 15:03:13,237 INFO pipeline: upserted 2176 rows; table now holds 2176
+2026-12-01 15:03:13,238 INFO pipeline: STEP 5/5 report
+2026-12-01 15:03:13,923 INFO pipeline: DONE in 5.0s -> D:\Servicenow\BA and Data Analytics\Analytics-Pipelines\01_basic_air_quality\output\live\dashboard.html
+2026-12-01 15:03:13,923 INFO pipeline: latest PM2.5=25.3 | 24h avg=50.4 | worst hour=22:00

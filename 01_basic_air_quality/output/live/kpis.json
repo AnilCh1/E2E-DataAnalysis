@@ -1,0 +1,72 @@
+{
+  "kpis": {
+    "window_start": "02 Sep 2026",
+    "window_end": "01 Dec 2026",
+    "hours": 2176,
+    "latest_pm25": 25.3,
+    "latest_time": "2026-12-01T15:00",
+    "latest_category": "Good",
+    "avg_24h": 50.4,
+    "avg_7d": 31.0,
+    "avg_window": 30.9,
+    "days_total": 90,
+    "days_over_who": 81,
+    "days_over_naaqs": 0,
+    "worst_day": "2026-11-16",
+    "worst_day_value": 59.3,
+    "category_share": {
+      "Good": 51.2,
+      "Satisfactory": 46.0,
+      "Moderate": 2.8,
+      "Poor": 0.0,
+      "Very poor": 0.0,
+      "Severe": 0.0
+    },
+    "pct_poor_or_worse": 0.0,
+    "worst_hour": 22,
+    "best_hour": 16,
+    "worst_hour_val": 36.1,
+    "best_hour_val": 24.1,
+    "weekday_avg": 30.6,
+    "weekend_avg": 31.5,
+    "spearman": {
+      "wind speed": -0.29,
+      "humidity": -0.08,
+      "temperature": -0.21,
+      "rainfall": -0.27
+    },
+    "wind_band_means": {
+      "Low wind": 38.4,
+      "Medium wind": 33.2,
+      "High wind": 30.0
+    },
+    "rain_mean": 20.3,
+    "dry_mean": 31.5
+  },
+  "quality": {
+    "source": "live",
+    "rows_extracted": {
+      "air_quality": 2184,
+      "weather": 2184
+    },
+    "bad_timestamps": 0,
+    "duplicates_removed": 0,
+    "nulls_in": 2428,
+    "wind_unit_in": "km/h",
+    "out_of_range": {
+      "pm25_ugm3": 0,
+      "pm10_ugm3": 0,
+      "no2_ugm3": 0,
+      "o3_ugm3": 0,
+      "us_aqi": 0,
+      "temp_c": 0,
+      "humidity_pct": 0,
+      "wind_kmh": 0,
+      "rain_mm": 0
+    },
+    "future_rows_dropped": 8,
+    "imputed_cells": 0,
+    "nulls_out": 2428,
+    "rows_out": 2176
+  }
+}
